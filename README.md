@@ -167,3 +167,14 @@ git stash save "这是我本次的……stash"
 ## 拣选提交
 如果仅想要分支的某次提交代码，使用`git cherry-pick <commit-id>`
 不想要的提交不会被挑选进来。
+
+## Mirror
+
+你想把某个仓库 A 的全部内容，复制一份，可以用`mirror`
+
+- 先在网页端创建一个没有代码区的仓库 B，准备存放复制的代码。
+- 复制 A 仓库的 URL，然后使用`git clone --mirror A的URL`，弄一个`A.git`到随便一个目录下
+- 执行`cd A.git`，进入代码仓库
+- 执行`git push --mirror B的URL`，需要的代码就被推送到云端了
+- 删掉没用的`A.git`即可
+
